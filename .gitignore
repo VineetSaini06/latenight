@@ -1,0 +1,97 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account.json
+*.backup
+
+# Dependencies and package caches
+node_modules/
+vendor/
+.pnp.*
+.yarn/cache/
+
+# Build output and caches
+.next/
+dist/
+build/
+out/
+.turbo/
+.cache/
+.parcel-cache/
+coverage/
+*.tsbuildinfo
+
+# Video and large media
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+*.m4v
+*.flv
+/stock/videos/
+/uploads/videos/
+/public/videos/
+
+# Keep only explicitly chosen thumbnails
+/stock/thumbs/*.jpg
+/uploads/thumbs/*.jpg
+/public/thumbs/*.jpg
+!/stock/thumbs/keep-*.jpg
+!/uploads/thumbs/keep-*.jpg
+!/public/thumbs/keep-*.jpg
+
+# Local database and runtime data
+/data/db.json
+/data/ai.json
+/data/analytics-salt
+/data/analytics.jsonl
+/data/tmp/
+/data/archive/
+/data/uploads/
+/uploads/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+prisma/dev.db
+prisma/dev.db-journal
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+*.pid
+pid.lock
+/tmp/
+
+# OS and editor files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+modules.gitignore
+
+# Framework and tooling output
+.vercel/
+.netlify/
+sentry.properties
+storybook-static/
+playwright-report/
+test-results/
