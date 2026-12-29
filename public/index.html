@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index, follow" />
+  <meta name="rating" content="adult" />
+  <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
+  <meta name="description" content="Late Night Fun is an adult video site for consenting adults 18 and older." />
+  <title>Late Night Fun – Adult videos for 18+</title>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="age-gate" class="gate hidden">
+    <div class="gate-box">
+      <div class="logo big"><img src="/logo.jpg" alt="" /> Late Night Fun</div>
+      <h2>Adults only</h2>
+      <p>This site contains sexually explicit material for consenting adults only. Confirm you are 18 or older to continue.</p>
+      <label class="gate-check"><input type="checkbox" id="gate-confirm" /> I am 18 or older</label>
+      <div class="gate-actions">
+        <button id="gate-yes" class="btn primary" disabled>Enter</button>
+        <a class="btn ghost" href="https://www.google.com">Leave</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="topwrap">
+    <header class="topbar site-header">
+      <button type="button" id="cat-menu-btn" class="cat-menu-btn" aria-label="Categories" aria-expanded="false" aria-controls="cat-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="/" class="logo"><img src="/logo.jpg" alt="" /> Late Night Fun</a>
+      <form id="search-form" class="search">
+        <input id="search-input" type="search" placeholder="Search videos, tags…" autocomplete="off" />
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+      <button type="button" id="search-toggle" class="search-toggle" aria-label="Search" aria-expanded="false" aria-controls="search-form">⌕</button>
+    </header>
+    <nav class="site-tabs" aria-label="Browse">
+      <button type="button" class="site-tab" data-sort="newest">Newest</button>
+      <button type="button" class="site-tab" data-sort="likes">Top rated</button>
+      <button type="button" class="site-tab" id="tab-categories">Categories</button>
+    </nav>
+    <nav id="cat-menu" class="cat-menu hidden" aria-label="Categories"></nav>
+  </div>
+
+  <main id="app"></main>
+  <div id="ad-header" class="ad-slot hidden" aria-label="Advertisement"></div>
+  <div id="ad-footer" class="ad-slot hidden" aria-label="Advertisement"></div>
+  <div id="ad-social" class="hidden"></div>
+
+  <footer class="site-footer">
+    <a href="/" class="logo"><img src="/logo.jpg" alt="" /> Late Night Fun</a>
+    <p>Adult videos for consenting adults 18+.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

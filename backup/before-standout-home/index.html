@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="rating" content="adult" />
+  <meta name="rating" content="RTA-5042-1996-1400-1577-RTA" />
+  <title>Late Night Fun</title>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- 18+ gate -->
+  <div id="age-gate" class="gate hidden">
+    <div class="gate-box">
+      <div class="logo big"><img src="/logo.jpg" alt="" /> Late Night Fun</div>
+      <h2>Adults only</h2>
+      <p>This site contains sexually explicit material for consenting adults only. Confirm you are 18 or older to continue.</p>
+      <label class="gate-check"><input type="checkbox" id="gate-confirm" /> I am 18 or older</label>
+      <div class="gate-actions">
+        <button id="gate-yes" class="btn primary" disabled>Enter</button>
+        <a class="btn ghost" href="https://www.google.com">Leave</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="topwrap">
+    <header class="topbar">
+      <button type="button" id="cat-menu-btn" class="cat-menu-btn" aria-label="Categories" aria-expanded="false" aria-controls="cat-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#/" class="logo"><img src="/logo.jpg" alt="" /> Late Night Fun</a>
+      <form id="search-form" class="search">
+        <input id="search-input" type="search" placeholder="Search videos, tags…" autocomplete="off" />
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+    </header>
+    <nav id="cat-menu" class="cat-menu hidden" aria-label="Categories"></nav>
+  </div>
+
+  <main id="app"></main>
+  <div id="ad-header" class="ad-slot hidden" aria-label="Advertisement"></div>
+  <div id="ad-footer" class="ad-slot hidden" aria-label="Advertisement"></div>
+  <div id="ad-social" class="hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

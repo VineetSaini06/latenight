@@ -1,3 +1,7 @@
+# ============================================
+# latenight.fun — local/runtime files
+# ============================================
+
 # Secrets and credentials
 .env
 .env.*

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Late Night Fun Admin</title>
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="/logo.jpg" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- Login -->
+  <div id="login" class="gate hidden">
+    <form class="gate-box" id="login-form">
+      <div class="logo big"><img src="/logo.jpg" alt="" /> Late Night Fun</div>
+      <h2>Admin sign in</h2>
+      <input type="password" id="login-pass" placeholder="Admin password" autocomplete="current-password" required />
+      <p class="error" id="login-error"></p>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <header class="topbar">
+    <a href="/" class="logo"><img src="/logo.jpg" alt="" /> Late Night Fun</a>
+    <span class="badge">Admin</span>
+    <nav class="tabs">
+      <button class="tab active" data-tab="upload">Upload</button>
+      <button class="tab" data-tab="bulk">Bulk</button>
+      <button class="tab" data-tab="videos">Videos</button>
+      <button class="tab" data-tab="categories">Categories</button>
+      <button class="tab" data-tab="traffic">Traffic</button>
+      <button class="tab" data-tab="ads">Ads</button>
+    </nav>
+    <div class="spacer"></div>
+    <a class="btn ghost" href="/" target="_blank">View site ↗</a>
+    <button class="btn ghost" id="logout">Sign out</button>
+  </header>
+
+  <main>
+    <p class="stock-banner" id="stock-banner">Local stock is loading…</p>
+    <!-- Upload -->
+    <section id="tab-upload" class="panel">
+      <form id="upload-form" class="upload-grid">
+        <label class="drop" id="drop">
+          <input type="file" id="video-input" accept="video/*" hidden />
+          <span id="drop-text"><strong>Drop a video here</strong><br>or click to choose<br><small>MP4 / WebM recommended</small></span>
+          <video id="preview" muted playsinline controls class="hidden"></video>
+        </label>
+        <div class="fields">
+          <label>Title<input name="title" maxlength="150" placeholder="Video title" /></label>
+          <label>Description (optional)<textarea name="description" rows="4"></textarea></label>
+          <div class="row">
+            <div>
+              <p class="meta">Categories</p>
+              <div class="cat-picks" id="upload-categories"></div>
+            </div>
+            <label>Tags<input name="tags" placeholder="comma, separated, tags" /></label>
+          </div>
+          <div class="new-cat-row">
+            <input id="new-cat-name" maxlength="40" placeholder="New category name" />
+            <button type="button" class="btn ghost" id="add-cat-upload">+ Add category</button>
+          </div>
+          <p class="error" id="upload-cat-error"></p>
+          <div id="thumb-choices-wrap" class="hidden">
+            <p class="meta">Choose one of 5 auto-generated thumbnails, or a combined thumbnail below</p>
+            <div id="thumb-choices"></div>
+          </div>
+          <label>Or upload a custom thumbnail
+            <input type="file" name="thumbnail" accept="image/*" />
+          </label>
+          <div class="thumb-preview hidden" id="thumb-preview-wrap"><img id="thumb-preview" alt="Thumbnail preview"></div>
+          <div class="progress hidden" id="progress"><div id="progress-bar"></div><span id="progress-text"></span></div>
+          <p class="error" id="upload-error"></p>
+          <p class="ok" id="upload-ok"></p>
+          <div class="dialog-actions">
+            <button type="reset" class="btn ghost" id="reset-upload">Clear</button>
+            <button type="submit" class="btn primary" id="submit-upload">Upload video</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Bulk upload agent -->
+    <section id="tab-bulk" class="panel hidden">
+      <h2>Upload agent</h2>
+      <p class="meta">Drop many videos. The agent reads each title and writes a short description, tags, and one or more categories. It also creates 5 thumbnails and 3 combined thumbnails. You can add or remove categories before uploading.</p>
+      <form id="ai-form" class="toolbar">
+        <label class="inline-label">AI provider
+          <select id="ai-provider">
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Gemini</option>
+          </select>
+        </label>
+        <input id="ai-key" type="password" placeholder="Paste AI API key" autocomplete="off" />
+        <button class="btn ghost" type="submit">Save AI key</button>
+        <button class="btn ghost" type="button" id="ai-stop">Stop API</button>
+        <button class="btn ghost" type="button" id="ai-enable">Enable API</button>
+        <span class="meta" id="ai-status"></span>
+      </form>
+      <label class="drop bulk-drop" id="bulk-drop">
+        <input type="file" id="bulk-input" accept="video/*" multiple hidden />
+        <span><strong>Drop videos here</strong><br>or click to choose many files<br><small>MP4 / WebM recommended</small></span>
+      </label>
+      <div class="bulk-defaults">
+        <p class="meta">Default categories</p>
+        <div class="cat-picks" id="bulk-default-categories"></div>
+        <button class="btn ghost" id="bulk-apply-categories" type="button">Apply to all videos</button>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="bulk-upload" type="button" disabled>Upload all</button>
+        <button class="btn ghost" id="bulk-clear" type="button">Clear</button>
+        <span class="meta" id="bulk-status"></span>
+      </div>
+      <div class="progress bulk-progress hidden" id="bulk-progress">
+        <div id="bulk-progress-bar"></div>
+        <span id="bulk-progress-text">0%</span>
+      </div>
+      <video id="bulk-preview" muted playsinline class="hidden"></video>
+      <div id="bulk-list" class="bulk-list"></div>
+    </section>
+
+    <!-- Videos -->
+    <section id="tab-videos" class="panel hidden">
+      <div class="toolbar">
+        <input type="search" id="video-search" placeholder="Filter by title or tag…" />
+        <select id="video-cat-filter"></select>
+        <span class="meta" id="video-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th></th><th>Title</th><th>Category</th><th>Views</th><th>Uploaded</th><th></th></tr></thead>
+          <tbody id="video-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Traffic -->
+    <section id="tab-traffic" class="panel hidden">
+      <div class="traffic-head">
+        <div>
+          <h2>Website traffic</h2>
+          <p class="meta">Private stats for Late Night Fun. Only genuine visits are counted. Bots, repeats, and visits under 4 seconds are ignored. Visitor IPs are hashed and never shown.</p>
+        </div>
+        <div class="traffic-live" id="traffic-live">Live now: —</div>
+      </div>
+      <div class="toolbar traffic-toolbar">
+        <div class="range-chips" id="range-chips">
+          <button class="chip" data-range="today">Today</button>
+          <button class="chip" data-range="yesterday">Yesterday</button>
+          <button class="chip active" data-range="7d">7 days</button>
+          <button class="chip" data-range="30d">30 days</button>
+          <button class="chip" data-range="90d">90 days</button>
+          <button class="chip" data-range="all">All time</button>
+        </div>
+        <button class="btn ghost" id="traffic-refresh">Refresh</button>
+        <button class="btn ghost" id="traffic-export">Export CSV</button>
+      </div>
+      <div class="kpi-grid" id="traffic-kpis"></div>
+      <div class="traffic-card">
+        <div class="traffic-card-head"><h3>Visitors and page views</h3><span class="meta" id="chart-label"></span></div>
+        <canvas id="traffic-chart" height="220"></canvas>
+      </div>
+      <div class="traffic-card">
+        <div class="traffic-card-head"><h3>Hourly activity</h3><span class="meta">Page views by hour of day</span></div>
+        <div class="hour-bars" id="hour-bars"></div>
+      </div>
+      <div class="traffic-grid">
+        <div class="traffic-card"><h3>Top pages</h3><div id="top-pages"></div></div>
+        <div class="traffic-card"><h3>Top videos played</h3><div id="top-videos"></div></div>
+        <div class="traffic-card"><h3>Traffic sources</h3><div id="top-sources"></div></div>
+        <div class="traffic-card"><h3>Search terms</h3><div id="top-searches"></div></div>
+        <div class="traffic-card"><h3>Devices</h3><div id="top-devices"></div></div>
+        <div class="traffic-card"><h3>Browsers</h3><div id="top-browsers"></div></div>
+        <div class="traffic-card"><h3>Operating systems</h3><div id="top-systems"></div></div>
+        <div class="traffic-card"><h3>Timezones</h3><div id="top-timezones"></div></div>
+        <div class="traffic-card"><h3>Languages</h3><div id="top-languages"></div></div>
+        <div class="traffic-card"><h3>Live pages</h3><div id="live-pages"></div></div>
+      </div>
+      <div class="traffic-card">
+        <h3>Recent activity</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>When</th><th>Event</th><th>Page</th><th>Source</th><th>Device</th><th>Timezone</th></tr></thead>
+            <tbody id="recent-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ads -->
+    <section id="tab-ads" class="panel hidden">
+      <h2>Adsterra ads</h2>
+      <p class="meta">These Adsterra codes are already filled in. Change any code here, then save. Uncheck the box if you want to hide ads on the website. While a video is playing, only Play ad 1 and Play ad 2 are shown. Paste the ads.txt line from Adsterra if it is still empty.</p>
+      <form id="ads-form" class="ads-form">
+        <label class="ads-toggle"><input type="checkbox" id="ads-enabled" /> Show ads on the website</label>
+        <label>ads.txt line from Adsterra
+          <textarea name="adsTxt" rows="3" placeholder="Paste the ads.txt line Adsterra gives you"></textarea>
+        </label>
+        <label>Popunder code
+          <textarea name="popunder" rows="4" placeholder="Paste the Popunder script"></textarea>
+        </label>
+        <label>Social Bar code
+          <textarea name="socialBar" rows="4" placeholder="Paste the Social Bar script"></textarea>
+        </label>
+        <label>Header banner code
+          <textarea name="headerBanner" rows="5" placeholder="728x90 or 320x50 banner"></textarea>
+        </label>
+        <label>Home native banner code
+          <textarea name="homeNative" rows="5" placeholder="Native banner for the homepage"></textarea>
+        </label>
+        <label>Banner under the video player
+          <textarea name="playerBanner" rows="5" placeholder="300x250 or 728x90 banner"></textarea>
+        </label>
+        <label>Play button ad 1
+          <textarea name="playAd1" rows="5" placeholder="First ad shown when the visitor clicks play"></textarea>
+        </label>
+        <label>Play button ad 2
+          <textarea name="playAd2" rows="5" placeholder="Second ad shown before the video starts"></textarea>
+        </label>
+        <label>Pause button ad (not shown while watching)
+          <textarea name="pauseAd" rows="5" placeholder="Saved, but pause ads are turned off so viewers only see 1 to 2 ads"></textarea>
+        </label>
+        <label>Footer banner code
+          <textarea name="footerBanner" rows="5" placeholder="Banner at the bottom of the site"></textarea>
+        </label>
+        <label>Smartlink URL
+          <textarea name="smartlink" rows="2" placeholder="https://..."></textarea>
+        </label>
+        <p class="error" id="ads-error"></p>
+        <p class="ok" id="ads-ok"></p>
+        <button class="btn primary" type="submit">Save ads</button>
+      </form>
+    </section>
+
+    <!-- Categories -->
+    <section id="tab-categories" class="panel hidden">
+      <form id="cat-form" class="toolbar">
+        <input id="cat-name" maxlength="40" placeholder="New category name" required />
+        <button class="btn primary" type="submit">+ Add category</button>
+        <span class="error" id="cat-error"></span>
+      </form>
+      <p class="meta">Order here is the order shown on the site. Deleting a category moves its videos to “Other”.</p>
+      <ul class="cat-list" id="cat-list"></ul>
+    </section>
+  </main>
+
+  <!-- Edit video -->
+  <dialog id="edit-dialog">
+    <form id="edit-form">
+      <h2>Edit video</h2>
+      <label>Title<input name="title" maxlength="150" required /></label>
+      <label>Description (optional)<textarea name="description" rows="3"></textarea></label>
+      <div>
+        <p class="meta">Categories</p>
+        <div class="cat-picks" id="edit-categories"></div>
+      </div>
+      <label>Tags<input name="tags" /></label>
+      <p class="error" id="edit-error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="edit-cancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="thumb-dialog">
+    <form id="thumb-form">
+      <h2>Edit thumbnail</h2>
+      <p class="meta" id="thumb-dialog-title"></p>
+      <div class="thumb-preview" id="thumb-current-wrap"><img id="thumb-current" alt="Current thumbnail"></div>
+      <p class="meta">Choose one of 5 auto-generated thumbnails, or a combined thumbnail below</p>
+      <div id="edit-thumb-choices"></div>
+      <video id="thumb-source" muted playsinline class="hidden"></video>
+      <label>Or upload a custom thumbnail
+        <input type="file" id="thumb-custom" accept="image/*" />
+      </label>
+      <p class="error" id="thumb-error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" id="thumb-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="thumb-save">Save thumbnail</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>
